@@ -64,7 +64,7 @@ const Profile = () => {
         bio: 'Secondary school student passionate about science and technology.',
         phone: '+237 6XX XXX XXX',
         school: 'Government Bilingual High School Yaoundé',
-        grade: 'Form 5',
+        grade: user?.level === 'A_LEVEL' ? 'Advanced Level (A-Level)' : 'Ordinary Level (O-Level)',
       });
       setLoading(false);
     };

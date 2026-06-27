@@ -15,8 +15,8 @@ const Register = () => {
     studentId: '',
     password: '',
     passwordConfirmation: '',
-    level: 'O_LEVEL',
   });
+  const [level, setLevel] = useState('O_LEVEL');
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
@@ -57,7 +57,7 @@ if (formData.password !== formData.passwordConfirmation) {
       newErrors.passwordConfirmation = 'Passwords do not match';
     }
 
-    if (!formData.level) {
+    if (!level) {
       newErrors.level = 'Level is required';
     }
 
@@ -72,7 +72,7 @@ if (formData.password !== formData.passwordConfirmation) {
     if (!validate()) return;
     
     setLoading(true);
-    const result = await register(formData);
+    const result = await register({ ...formData, level });
     
     if (!result.success) {
       if (result.errors) {
@@ -171,6 +171,25 @@ if (formData.password !== formData.passwordConfirmation) {
               required
             />
 
+            {/* GCE Examination Level */}
+            <div className="mb-4">
+              <label className="block text-sm font-medium text-gray-700 dark:text-gray-300 mb-1">
+                Cameroon GCE Examination Level *
+              </label>
+              <select
+                value={level}
+                onChange={(e) => setLevel(e.target.value)}
+                className="w-full px-3 py-2 border border-gray-300 rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 dark:bg-gray-800 dark:border-gray-700 dark:text-white text-sm"
+                required
+              >
+                <option value="O_LEVEL">Ordinary Level (O-Level)</option>
+                <option value="A_LEVEL">Advanced Level (A-Level)</option>
+              </select>
+              {errors.level && (
+                <p className="mt-1 text-sm text-danger-600">{errors.level}</p>
+              )}
+            </div>
+
             {/* Password */}
             <Input
               label="Password"
@@ -197,40 +216,6 @@ if (formData.password !== formData.passwordConfirmation) {
               error={errors.passwordConfirmation}
               required
             />
-
-            {/* Level Selection */}
-            <div>
-              <label className="block text-sm font-medium text-dark-700 dark:text-dark-300 mb-2">
-                Level <span className="text-danger-500">*</span>
-              </label>
-              <div className="flex gap-4">
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="level"
-                    value="O_LEVEL"
-                    checked={formData.level === 'O_LEVEL'}
-                    onChange={handleChange}
-                    className="w-4 h-4 text-primary-600 border-dark-300 focus:ring-primary-500"
-                  />
-                  <span className="text-sm text-dark-700 dark:text-dark-300">O-Level</span>
-                </label>
-                <label className="flex items-center gap-2 cursor-pointer">
-                  <input
-                    type="radio"
-                    name="level"
-                    value="A_LEVEL"
-                    checked={formData.level === 'A_LEVEL'}
-                    onChange={handleChange}
-                    className="w-4 h-4 text-primary-600 border-dark-300 focus:ring-primary-500"
-                  />
-                  <span className="text-sm text-dark-700 dark:text-dark-300">A-Level</span>
-                </label>
-              </div>
-              {errors.level && (
-                <p className="mt-1 text-sm text-danger-600">{errors.level}</p>
-              )}
-            </div>
 
             {/* General Error */}
             {errors.general && (
