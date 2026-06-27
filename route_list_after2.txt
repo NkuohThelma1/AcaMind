@@ -1,0 +1,58 @@
+
+ GET|HEAD / .. routes/web.php:5
+ GET|HEAD api/admin/analytics .. Api\AnalyticsController@adminDashboard
+ GET|HEAD api/admin/statistics .. Api\AdminController@statistics
+ GET|HEAD api/admin/students .. Api\AdminController@students
+ GET|HEAD api/admin/students/{user} .. Api\AdminController@studentDetails
+ POST api/admin/students/{user}/toggle-status Api\AdminController@toggl…
+ GET|HEAD api/analytics/dashboard .. Api\AnalyticsController@dashboard
+ GET|HEAD api/analytics/student/{userId} Api\AnalyticsController@studentRep…
+ GET|HEAD api/gce-attempts .. Api\GceExamController@history
+ GET|HEAD api/gce-exams .. Api\GceExamController@index
+ GET|HEAD api/gce-exams/{gceExam} .. Api\GceExamController@show
+ POST api/gce-exams/{gceExam}/submit .. Api\GceExamController@submit
+ POST api/lessons .. Api\LessonController@store
+ GET|HEAD api/lessons/{lesson} .. Api\LessonController@show
+ PUT api/lessons/{lesson} .. Api\LessonController@update
+ DELETE api/lessons/{lesson} .. Api\LessonController@destroy
+ POST api/lessons/{lesson}/progress .. Api\LessonController@progress
+ POST api/login .. Api\AuthController@login
+ POST api/logout .. Api\AuthController@logout
+ PUT api/password .. Api\AuthController@changePassword
+ PUT api/profile .. Api\AuthController@updateProfile
+ PUT api/questions/{question} .. Api\AdminController@updateQuestion
+ DELETE api/questions/{question} .. Api\AdminController@deleteQuestion
+ GET|HEAD api/quiz-attempts .. Api\QuizAttemptController@history
+ GET|HEAD api/quiz-attempts/{attempt} .. Api\QuizAttemptController@show
+ GET|HEAD api/quizzes .. Api\QuizController@index
+ POST api/quizzes .. Api\QuizController@store
+ GET|HEAD api/quizzes/{quiz} .. Api\QuizController@show
+ PUT api/quizzes/{quiz} .. Api\QuizController@update
+ DELETE api/quizzes/{quiz} .. Api\QuizController@destroy
+ POST api/quizzes/{quiz}/questions .. Api\AdminController@createQuestion
+ POST api/quizzes/{quiz}/start .. Api\QuizAttemptController@start
+ POST api/quizzes/{quiz}/submit .. Api\QuizAttemptController@submit
+ GET|HEAD api/recommendations .. Api\RecommendationController@index
+ POST api/recommendations/{recommendation}/viewed Api\RecommendationCon…
+ POST api/register .. Api\AuthController@register
+ GET|HEAD api/study-plans .. Api\StudyPlanController@index
+ POST api/study-plans .. Api\StudyPlanController@store
+ GET|HEAD api/study-plans/weekly .. Api\StudyPlanController@weekly
+ DELETE api/study-plans/{studyPlan} .. Api\StudyPlanController@destroy
+ POST api/study-plans/{studyPlan}/complete Api\StudyPlanController@comp…
+ GET|HEAD api/subjects .. Api\SubjectController@index
+ POST api/subjects .. Api\SubjectController@store
+ GET|HEAD api/subjects/{subject} .. Api\SubjectController@show
+ PUT api/subjects/{subject} .. Api\SubjectController@update
+ DELETE api/subjects/{subject} .. Api\SubjectController@destroy
+ GET|HEAD api/subjects/{subject}/lessons .. Api\LessonController@index
+ GET|HEAD api/user .. Api\AuthController@user
+ GET|HEAD api/weaknesses .. Api\WeaknessController@index
+ GET|HEAD api/weaknesses/{weakness} .. Api\WeaknessController@show
+ GET|HEAD sanctum/csrf-cookie sanctum.csrf-cookie › Laravel\Sanctum › CsrfC…
+ GET|HEAD storage/{path} storage.local › vendor/laravel/framework/src/Illum…
+ PUT storage/{path} storage.local.upload › vendor/laravel/framework/sr…
+ GET|HEAD up vendor/laravel/framework/src/Illuminate/Foundation/Configurati…
+
+ Showing [54] routes
+

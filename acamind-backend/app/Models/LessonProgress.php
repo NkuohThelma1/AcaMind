@@ -1,0 +1,20 @@
+<?php
+namespace App\Models;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+
+class LessonProgress extends Model
+{
+    use HasFactory;
+    protected $table = 'lesson_progress';
+    protected $fillable = [
+        'user_id', 'lesson_id', 'progress', 'is_completed', 'completed_at', 'time_spent',
+    ];
+    protected $casts = [
+        'progress' => 'integer', 'is_completed' => 'boolean',
+        'completed_at' => 'datetime', 'time_spent' => 'integer',
+    ];
+
+    public function user() { return $this->belongsTo(User::class); }
+    public function lesson() { return $this->belongsTo(Lesson::class); }
+}

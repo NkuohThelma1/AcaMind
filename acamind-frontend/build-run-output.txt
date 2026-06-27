@@ -1,0 +1,67 @@
+
+> acamind-frontend@0.0.0 build
+> vite build
+
+[36mvite v8.0.16 [32mbuilding client environment for production...[36m[39m
+[2Ktransforming...✓ 2418 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                           0.99 kB │ gzip:   0.54 kB
+dist/assets/index-DXFBhgGE.css           35.48 kB │ gzip:   5.89 kB
+dist/assets/chevron-left-DRZFryM0.js      0.12 kB │ gzip:   0.14 kB
+dist/assets/chevron-right-DYH6rUvL.js     0.12 kB │ gzip:   0.13 kB
+dist/assets/plus-YBktc3vw.js              0.14 kB │ gzip:   0.14 kB
+dist/assets/arrow-left-B8cBF8mJ.js        0.16 kB │ gzip:   0.15 kB
+dist/assets/clock-AcGi3EYn.js             0.16 kB │ gzip:   0.16 kB
+dist/assets/search-Wi86avlJ.js            0.16 kB │ gzip:   0.16 kB
+dist/assets/trending-up-CUOyUxwT.js       0.17 kB │ gzip:   0.16 kB
+dist/assets/trending-down-DUiZTZw4.js     0.17 kB │ gzip:   0.16 kB
+dist/assets/user-SJMAOvQv.js              0.19 kB │ gzip:   0.17 kB
+dist/assets/chevron-up-CWYpuXKK.js        0.19 kB │ gzip:   0.16 kB
+dist/assets/lock-CbZeN2Vj.js              0.20 kB │ gzip:   0.18 kB
+dist/assets/mail-uTypvsFl.js              0.20 kB │ gzip:   0.19 kB
+dist/assets/target-C9tkmP3o.js            0.22 kB │ gzip:   0.16 kB
+dist/assets/upload-BLKtGJcO.js            0.22 kB │ gzip:   0.18 kB
+dist/assets/download-szmlyyae.js          0.22 kB │ gzip:   0.18 kB
+dist/assets/pen-C9OYV8r2.js               0.23 kB │ gzip:   0.20 kB
+dist/assets/circle-play-ClhN2eAC.js       0.25 kB │ gzip:   0.20 kB
+dist/assets/eye-_safT65Y.js               0.25 kB │ gzip:   0.19 kB
+dist/assets/funnel-YvzJAcDQ.js            0.25 kB │ gzip:   0.21 kB
+dist/assets/zap-aLQun47J.js               0.25 kB │ gzip:   0.20 kB
+dist/assets/id-card-DiptTmm1.js           0.31 kB │ gzip:   0.24 kB
+dist/assets/save-BrnQkKOO.js              0.32 kB │ gzip:   0.22 kB
+dist/assets/trash-2-B4XN57zK.js           0.32 kB │ gzip:   0.21 kB
+dist/assets/Card-C0j-vrnX.js              0.37 kB │ gzip:   0.28 kB
+dist/assets/file-text-gmppnbpr.js         0.38 kB │ gzip:   0.24 kB
+dist/assets/trophy-CI0B4GeA.js            0.47 kB │ gzip:   0.27 kB
+dist/assets/graduation-cap-DGFnP5tU.js    0.53 kB │ gzip:   0.33 kB
+dist/assets/Button-jFHbdDld.js            0.62 kB │ gzip:   0.41 kB
+dist/assets/sun-ChpNNKo2.js               0.63 kB │ gzip:   0.34 kB
+dist/assets/log-out-CCy_UXDH.js           0.66 kB │ gzip:   0.38 kB
+dist/assets/Input-8RuH_PJf.js             1.84 kB │ gzip:   0.88 kB
+dist/assets/Login-C1HYhXCN.js             2.13 kB │ gzip:   0.99 kB
+dist/assets/ForgotPassword-Dze6AbHr.js    4.33 kB │ gzip:   1.61 kB
+dist/assets/Register-ZXlflyEe.js          4.85 kB │ gzip:   1.80 kB
+dist/assets/Dashboard-Bn3BiVxL.js         5.03 kB │ gzip:   1.50 kB
+dist/assets/Subjects-_nEl_VIF.js          5.30 kB │ gzip:   1.97 kB
+dist/assets/StudentLayout-CXnhyOtI.js     6.11 kB │ gzip:   1.99 kB
+dist/assets/Subjects-Dc-WSFnS.js          6.37 kB │ gzip:   1.89 kB
+dist/assets/Dashboard-C_c9uQgR.js         6.41 kB │ gzip:   1.98 kB
+dist/assets/Reports-ClEPYRCR.js           6.60 kB │ gzip:   1.79 kB
+dist/assets/Settings-CnTZ6ul0.js          7.84 kB │ gzip:   1.94 kB
+dist/assets/Lessons-CagdhFeQ.js           7.85 kB │ gzip:   2.20 kB
+dist/assets/GCEContent-D3KsGVU0.js        9.40 kB │ gzip:   2.13 kB
+dist/assets/Quizzes-6n_FYPUK.js           9.87 kB │ gzip:   2.58 kB
+dist/assets/Lessons-DRcoB4AK.js          10.11 kB │ gzip:   2.59 kB
+dist/assets/Results-umJ38Zyo.js          10.27 kB │ gzip:   2.73 kB
+dist/assets/StudyPlan-sUJTItxR.js        10.72 kB │ gzip:   3.05 kB
+dist/assets/Students-yHt4j38W.js         11.05 kB │ gzip:   2.89 kB
+dist/assets/Profile-C4EnP7nK.js          14.05 kB │ gzip:   3.92 kB
+dist/assets/Quizzes-BWOsIiL7.js          14.45 kB │ gzip:   3.37 kB
+dist/assets/QuizTake-Cl0Fc1jn.js         17.61 kB │ gzip:   4.26 kB
+dist/assets/GCE_Simulator-WgoQymhk.js    19.04 kB │ gzip:   4.92 kB
+dist/assets/jsx-runtime-DnXB8FZ3.js      37.17 kB │ gzip:  12.53 kB
+dist/assets/index-Dy4zUK_H.js           283.06 kB │ gzip:  93.15 kB
+dist/assets/Analytics-BkhCCMZA.js       414.93 kB │ gzip: 116.91 kB
+
+[32m✓ built in 5.08s[39m
