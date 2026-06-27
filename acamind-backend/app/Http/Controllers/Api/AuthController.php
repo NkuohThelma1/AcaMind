@@ -131,10 +131,10 @@ class AuthController extends Controller
         $user = $request->user();
         $validated = $request->validate([
             'name' => 'sometimes|string|max:255',
-            'phone' => 'sometimes|string|max:20',
-            'school' => 'sometimes|string|max:255',
-            'grade' => 'sometimes|string|max:50',
-            'bio' => 'sometimes|string|max:1000',
+            'phone' => 'sometimes|nullable|string|max:20',
+            'school' => 'sometimes|nullable|string|max:255',
+            'grade' => 'sometimes|nullable|string|max:50',
+            'bio' => 'sometimes|nullable|string|max:1000',
         ]);
 
         $user->update($validated);
