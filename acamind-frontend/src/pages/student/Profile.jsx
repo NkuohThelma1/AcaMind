@@ -5,6 +5,7 @@ import Loader from '@/components/common/Loader';
 import { useToast } from '@/components/common/Toast';
 import { useAuth } from '@/context/AuthContext';
 import { useTheme } from '@/context/ThemeContext';
+import { authService } from '@/services/authService';
 import {
     ArrowLeft,
     Award, BookOpen,
@@ -24,13 +25,17 @@ import {
     User,
     X
 } from 'lucide-react';
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
 const Profile = () => {
   const navigate = useNavigate();
-  const { user, logout } = useAuth();
+  const { user, logout, updateUser } = useAuth();
   const { theme, toggleTheme } = useTheme();
+
+  const levelLabel = user?.level === 'A_LEVEL'
+    ? 'Advanced Level (A-Level)'
+    : 'Ordinary Level (O-Level)';
   const toast = useToast();
   
   const [loading, setLoading] = useState(true);
@@ -52,24 +57,22 @@ const Profile = () => {
   });
   const [showPasswordForm, setShowPasswordForm] = useState(false);
   const [message, setMessage] = useState({ type: '', text: '' });
+  const [syncedUserId, setSyncedUserId] = useState(null);
 
-  // Simulate loading user data
-  useEffect(() => {
-    const loadProfile = async () => {
-      await new Promise(resolve => setTimeout(resolve, 500));
-      setFormData({
-        name: user?.name || 'John Doe',
-        email: user?.email || 'john@example.com',
-        studentId: user?.student_id || 'STU2026001',
-        bio: 'Secondary school student passionate about science and technology.',
-        phone: '+237 6XX XXX XXX',
-        school: 'Government Bilingual High School Yaoundé',
-        grade: user?.level === 'A_LEVEL' ? 'Advanced Level (A-Level)' : 'Ordinary Level (O-Level)',
-      });
-      setLoading(false);
-    };
-    loadProfile();
-  }, [user]);
+  // Hydrate the form from the authenticated user profile (render-time sync).
+  if (user && user.id !== syncedUserId) {
+    setSyncedUserId(user.id);
+    setFormData({
+      name: user.name || '',
+      email: user.email || '',
+      studentId: user.student_id || '',
+      bio: user.bio || '',
+      phone: user.phone || '',
+      school: user.school || '',
+      grade: user.grade || '',
+    });
+    setLoading(false);
+  }
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -84,14 +87,21 @@ const Profile = () => {
   const handleSave = async () => {
     setSaving(true);
     try {
-      // TODO: API call to update profile
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      const updated = await authService.updateProfile({
+        name: formData.name,
+        phone: formData.phone,
+        school: formData.school,
+        grade: formData.grade,
+        bio: formData.bio,
+      });
+      if (updated) updateUser(updated);
       toast.success('Profile updated successfully!');
       setMessage({ type: 'success', text: 'Profile updated successfully!' });
       setEditing(false);
-    } catch {
-      toast.error('Could not update profile. Please try again.');
-      setMessage({ type: 'error', text: 'Could not update profile. Please try again.' });
+    } catch (error) {
+      const text = error.response?.data?.message || 'Could not update profile. Please try again.';
+      toast.error(text);
+      setMessage({ type: 'error', text });
     } finally {
       setSaving(false);
       setTimeout(() => setMessage({ type: '', text: '' }), 3000);
@@ -113,16 +123,20 @@ const Profile = () => {
     }
     setSaving(true);
     try {
-      // TODO: API call to update password
-      await new Promise(resolve => setTimeout(resolve, 1000));
+      await authService.changePassword({
+        currentPassword: passwordData.currentPassword,
+        password: passwordData.newPassword,
+        passwordConfirmation: passwordData.confirmPassword,
+      });
       const message = 'Password updated successfully!';
       toast.success(message);
       setMessage({ type: 'success', text: message });
       setShowPasswordForm(false);
       setPasswordData({ currentPassword: '', newPassword: '', confirmPassword: '' });
-    } catch {
-      toast.error('Could not update password. Please try again.');
-      setMessage({ type: 'error', text: 'Could not update password. Please try again.' });
+    } catch (error) {
+      const text = error.response?.data?.message || 'Could not update password. Please try again.';
+      toast.error(text);
+      setMessage({ type: 'error', text });
     } finally {
       setSaving(false);
       setTimeout(() => setMessage({ type: '', text: '' }), 3000);
@@ -196,7 +210,7 @@ const Profile = () => {
             <p className="text-dark-500 dark:text-dark-400">{formData.email}</p>
             <div className="flex items-center gap-2 mt-2">
               <span className="px-2 py-1 bg-primary-100 dark:bg-primary-900/30 text-primary-700 dark:text-primary-400 rounded text-xs font-medium">
-                {formData.grade}
+                {levelLabel}
               </span>
               <span className="px-2 py-1 bg-secondary-100 dark:bg-secondary-900/30 text-secondary-700 dark:text-secondary-400 rounded text-xs font-medium">
                 Student

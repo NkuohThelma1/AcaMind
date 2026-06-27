@@ -26,6 +26,37 @@ export const authService = {
     return { user, token };
   },
 
+  async forgotPassword(email) {
+    const response = await api.post('/forgot-password', { email });
+    return response.data;
+  },
+
+  async resetPassword({ token, email, password, passwordConfirmation }) {
+    const response = await api.post('/reset-password', {
+      token,
+      email,
+      password,
+      password_confirmation: passwordConfirmation,
+    });
+    return response.data;
+  },
+
+  async updateProfile(data) {
+    const response = await api.put('/profile', data);
+    const { user } = response.data;
+    if (user) localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(user));
+    return user;
+  },
+
+  async changePassword({ currentPassword, password, passwordConfirmation }) {
+    const response = await api.put('/password', {
+      current_password: currentPassword,
+      password,
+      password_confirmation: passwordConfirmation,
+    });
+    return response.data;
+  },
+
   async logout() {
     try {
       await api.post('/logout');
