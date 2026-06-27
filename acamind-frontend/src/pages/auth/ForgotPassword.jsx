@@ -2,6 +2,7 @@ import { Button } from '@/components/common/Button';
 import Card from '@/components/common/Card';
 import Input from '@/components/common/Input';
 import { useToast } from '@/components/common/Toast';
+import { authService } from '@/services/authService';
 import { AlertCircle, ArrowLeft, CheckCircle, Mail, Send } from 'lucide-react';
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -33,15 +34,20 @@ const ForgotPassword = () => {
     }
     
     setLoading(true);
-    
-    // TODO: Replace with real API call
-    // await authService.forgotPassword(email);
-    
-    await new Promise(resolve => setTimeout(resolve, 1500));
-    
-    toast.success('Password reset link sent to your email.');
-    setSuccess(true);
-    setLoading(false);
+
+    try {
+      await authService.forgotPassword(email);
+      toast.success('Password reset link sent to your email.');
+      setSuccess(true);
+    } catch (err) {
+      const message = err.response?.data?.message
+        || err.response?.data?.errors?.email?.[0]
+        || 'Could not send reset link. Please try again.';
+      setError(message);
+      toast.error(message);
+    } finally {
+      setLoading(false);
+    }
   };
 
   if (success) {

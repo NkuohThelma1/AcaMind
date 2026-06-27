@@ -1,6 +1,5 @@
 import Card from '@/components/common/Card';
 import StudentLayout from '@/components/layout/StudentLayout';
-import { SUBJECTS } from '@/utils/constants';
 import { ChevronRight, Clock, Filter, PlayCircle, Search, Target, Trophy, Zap } from 'lucide-react';
 import { useEffect, useMemo, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
@@ -13,6 +12,7 @@ const Quizzes = () => {
   const navigate = useNavigate();
 
   const [quizzes, setQuizzes] = useState([]);
+  const [subjects, setSubjects] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
 
@@ -22,6 +22,19 @@ const Quizzes = () => {
 
   // local state for per-card dropdown
   const [selectedCountByQuizId, setSelectedCountByQuizId] = useState(() => ({}));
+
+  useEffect(() => {
+    const fetchSubjects = async () => {
+      try {
+        const resp = await api.get('/subjects');
+        setSubjects(Array.isArray(resp.data) ? resp.data : []);
+      } catch (e) {
+        console.error(e);
+        setSubjects([]);
+      }
+    };
+    fetchSubjects();
+  }, []);
 
   useEffect(() => {
     const fetchQuizzes = async () => {
@@ -85,7 +98,7 @@ const Quizzes = () => {
   };
 
   const getSubjectName = (subjectId) => {
-    const found = SUBJECTS.find((s) => Number(s.id) === Number(subjectId));
+    const found = subjects.find((s) => Number(s.id) === Number(subjectId));
     return found?.name ?? 'Unknown';
   };
 
@@ -123,7 +136,7 @@ const Quizzes = () => {
                 className="pl-10 pr-8 py-2 rounded-lg border border-dark-300 dark:border-dark-700 bg-white dark:bg-dark-900 text-dark-900 dark:text-dark-100 focus:outline-none focus:ring-2 focus:ring-primary-500 appearance-none"
               >
                 <option value="all">All Subjects</option>
-                {SUBJECTS.map((subject) => (
+                {subjects.map((subject) => (
                   <option key={subject.id} value={subject.id}>
                     {subject.name}
                   </option>

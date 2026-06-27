@@ -74,6 +74,14 @@ export const AuthProvider = ({ children }) => {
     }
   }, []);
 
+  const updateUser = useCallback((partial) => {
+    setUser((prev) => {
+      const next = { ...(prev || {}), ...partial };
+      localStorage.setItem(STORAGE_KEYS.USER, JSON.stringify(next));
+      return next;
+    });
+  }, []);
+
   const logout = useCallback(async () => {
     await authService.logout();
     setUser(null);
@@ -88,6 +96,7 @@ export const AuthProvider = ({ children }) => {
       isLoading,
       login,
       register,
+      updateUser,
       logout,
     }}>
       {children}
